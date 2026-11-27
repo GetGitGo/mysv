@@ -1,0 +1,43 @@
+{
+  "extensionVersion": "1.6.0",
+  "fileName": "d:\\iverilog\\mysv\\counter_tb.vcd",
+  "markerTime": 685000,
+  "altMarkerTime": null,
+  "displayTimeUnit": "ps",
+  "selectedSignal": {
+    "name": "counter_tb.count",
+    "msb": 6,
+    "lsb": 0
+  },
+  "zoomRatio": 0.005957174491003081,
+  "scrollLeft": 581127,
+  "defaultPixelTime": 1000000,
+  "displayedSignals": [
+    {
+      "dataType": "netlist-variable",
+      "netlistId": 1,
+      "name": "counter_tb.clk",
+      "numberFormat": "binary",
+      "colorIndex": 0,
+      "rowHeight": 1,
+      "verticalScale": 1,
+      "nameType": "fullPath",
+      "customName": "clk",
+      "renderType": "binary",
+      "valueLinkEnable": false
+    },
+    {
+      "dataType": "netlist-variable",
+      "netlistId": 0,
+      "name": "counter_tb.count",
+      "numberFormat": "decimal",
+      "colorIndex": 0,
+      "rowHeight": 1,
+      "verticalScale": 1,
+      "nameType": "fullPath",
+      "customName": "count",
+      "renderType": "multiBit",
+      "valueLinkEnable": false
+    }
+  ]
+}

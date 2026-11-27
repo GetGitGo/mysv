@@ -1,0 +1,245 @@
+{
+  "creator": "Yosys 0.71+115 (git sha1 ab83f23a2, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",
+  "modules": {
+    "mux2": {
+      "attributes": {
+        "src": "mux4.sv:30.1-37.10"
+      },
+      "ports": {
+        "a": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "b": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "s": {
+          "direction": "input",
+          "bits": [ 4 ]
+        },
+        "y": {
+          "direction": "output",
+          "bits": [ 5 ]
+        }
+      },
+      "cells": {
+        "$mux4.sv:36$ternary$1": {
+          "hide_name": 1,
+          "type": "$mux",
+          "parameters": {
+            "WIDTH": "00000000000000000000000000000001"
+          },
+          "attributes": {
+            "src": "mux4.sv:36.14-36.23"
+          },
+          "port_directions": {
+            "A": "input",
+            "B": "input",
+            "S": "input",
+            "Y": "output"
+          },
+          "connections": {
+            "A": [ 2 ],
+            "B": [ 3 ],
+            "S": [ 4 ],
+            "Y": [ 5 ]
+          }
+        }
+      },
+      "netnames": {
+        "a": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "mux4.sv:31.18-31.19"
+          }
+        },
+        "b": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "mux4.sv:32.5-32.6"
+          }
+        },
+        "s": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "mux4.sv:33.5-33.6"
+          }
+        },
+        "y": {
+          "hide_name": 0,
+          "bits": [ 5 ],
+          "attributes": {
+            "src": "mux4.sv:34.18-34.19"
+          }
+        }
+      }
+    },
+    "mux4": {
+      "attributes": {
+        "top": "00000000000000000000000000000001",
+        "src": "mux4.sv:1.1-28.10"
+      },
+      "ports": {
+        "dO": {
+          "direction": "input",
+          "bits": [ 2, 3, 4, 5 ]
+        },
+        "dl": {
+          "direction": "input",
+          "bits": [ 6, 7, 8, 9 ]
+        },
+        "d2": {
+          "direction": "input",
+          "bits": [ 10, 11, 12, 13 ]
+        },
+        "d3": {
+          "direction": "input",
+          "bits": [ 14, 15, 16, 17 ]
+        },
+        "s": {
+          "direction": "input",
+          "bits": [ 18, 19 ]
+        },
+        "y": {
+          "direction": "output",
+          "bits": [ 20, "0", "0", "0" ]
+        }
+      },
+      "cells": {
+        "finalmux": {
+          "hide_name": 0,
+          "type": "mux2",
+          "parameters": {
+          },
+          "attributes": {
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "mux4.sv:22.8-27.4"
+          },
+          "port_directions": {
+            "a": "input",
+            "b": "input",
+            "s": "input",
+            "y": "output"
+          },
+          "connections": {
+            "a": [ 21 ],
+            "b": [ 22 ],
+            "s": [ 19 ],
+            "y": [ 20 ]
+          }
+        },
+        "highmux": {
+          "hide_name": 0,
+          "type": "mux2",
+          "parameters": {
+          },
+          "attributes": {
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "mux4.sv:16.8-21.4"
+          },
+          "port_directions": {
+            "a": "input",
+            "b": "input",
+            "s": "input",
+            "y": "output"
+          },
+          "connections": {
+            "a": [ 10 ],
+            "b": [ 14 ],
+            "s": [ 18 ],
+            "y": [ 22 ]
+          }
+        },
+        "lowmux": {
+          "hide_name": 0,
+          "type": "mux2",
+          "parameters": {
+          },
+          "attributes": {
+            "module_not_derived": "00000000000000000000000000000001",
+            "src": "mux4.sv:10.8-15.4"
+          },
+          "port_directions": {
+            "a": "input",
+            "b": "input",
+            "s": "input",
+            "y": "output"
+          },
+          "connections": {
+            "a": [ 23 ],
+            "b": [ 6 ],
+            "s": [ 18 ],
+            "y": [ 21 ]
+          }
+        }
+      },
+      "netnames": {
+        "d0": {
+          "hide_name": 0,
+          "bits": [ 23 ],
+          "attributes": {
+            "src": "mux4.sv:11.7-11.9"
+          }
+        },
+        "d2": {
+          "hide_name": 0,
+          "bits": [ 10, 11, 12, 13 ],
+          "attributes": {
+            "src": "mux4.sv:4.5-4.7"
+          }
+        },
+        "d3": {
+          "hide_name": 0,
+          "bits": [ 14, 15, 16, 17 ],
+          "attributes": {
+            "src": "mux4.sv:5.5-5.7"
+          }
+        },
+        "dO": {
+          "hide_name": 0,
+          "bits": [ 2, 3, 4, 5 ],
+          "attributes": {
+            "src": "mux4.sv:2.24-2.26"
+          }
+        },
+        "dl": {
+          "hide_name": 0,
+          "bits": [ 6, 7, 8, 9 ],
+          "attributes": {
+            "src": "mux4.sv:3.5-3.7"
+          }
+        },
+        "high": {
+          "hide_name": 0,
+          "bits": [ 22 ],
+          "attributes": {
+          }
+        },
+        "low": {
+          "hide_name": 0,
+          "bits": [ 21 ],
+          "attributes": {
+          }
+        },
+        "s": {
+          "hide_name": 0,
+          "bits": [ 18, 19 ],
+          "attributes": {
+            "src": "mux4.sv:6.24-6.25"
+          }
+        },
+        "y": {
+          "hide_name": 0,
+          "bits": [ 20, "0", "0", "0" ],
+          "attributes": {
+            "src": "mux4.sv:7.24-7.25"
+          }
+        }
+      }
+    }
+  }
+}
