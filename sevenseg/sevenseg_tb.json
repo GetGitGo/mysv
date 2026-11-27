@@ -1,0 +1,43 @@
+{
+  "extensionVersion": "1.6.0",
+  "fileName": "e:\\yujingtao\\mysv\\sevenseg\\sevenseg_tb.vcd",
+  "markerTime": null,
+  "altMarkerTime": null,
+  "displayTimeUnit": "ps",
+  "selectedSignal": {
+    "name": "sevenseg_tb.dut.segments",
+    "msb": 6,
+    "lsb": 0
+  },
+  "zoomRatio": 0.005672561565886714,
+  "scrollLeft": 0,
+  "defaultPixelTime": 100000,
+  "displayedSignals": [
+    {
+      "dataType": "netlist-variable",
+      "netlistId": 0,
+      "name": "sevenseg_tb.dut.data",
+      "numberFormat": "hexadecimal",
+      "colorIndex": 0,
+      "rowHeight": 1,
+      "verticalScale": 1,
+      "nameType": "fullPath",
+      "customName": "data",
+      "renderType": "multiBit",
+      "valueLinkEnable": false
+    },
+    {
+      "dataType": "netlist-variable",
+      "netlistId": 1,
+      "name": "sevenseg_tb.dut.segments",
+      "numberFormat": "hexadecimal",
+      "colorIndex": 0,
+      "rowHeight": 1,
+      "verticalScale": 1,
+      "nameType": "fullPath",
+      "customName": "segments",
+      "renderType": "multiBit",
+      "valueLinkEnable": false
+    }
+  ]
+}

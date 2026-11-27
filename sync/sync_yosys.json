@@ -1,5 +1,5 @@
 {
-  "creator": "Yosys 0.71+115 (git sha1 ab83f23a2, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",
+  "creator": "Yosys 0.71+128 (git sha1 8759daead, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",
   "modules": {
     "sync": {
       "attributes": {

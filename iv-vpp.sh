@@ -10,4 +10,7 @@ fi
 cd "$(dirname "$0")/$1"
 
 iverilog -g2012 -o "$1.vvp" "$1.sv" "${1}_tb.sv"
-vvp "$1.vvp"
+vvp "$1.vvp" "+VCD=${1}.vcd"
+
+# 3. 打开波形
+# gtkwave "${base}.vcd"

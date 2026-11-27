@@ -18,7 +18,7 @@ cd "$(dirname "$0")/$1"
 
 # yosys -p "read_verilog -sv $1.sv; prep -top $1; techmap; opt; write_json ${1}_yosys.json"
 
-yosys -p "read_verilog -sv $1.sv; prep -top $1; write_json ${1}_yosys.json"
+yosys -m slang -p "read_verilog -sv $1.sv; techmap; opt; prep -top $1; write_json ${1}_yosys.json"
 netlistsvg "${1}_yosys.json" -o "$1.svg"
 sed "s|<style>|<rect width=\"100%\" height=\"100%\" fill=\"#ffffff\" stroke=\"none\"/>&|" "$1.svg" > "$1.svg.tmp"
 mv -f "$1.svg.tmp" "$1.svg"

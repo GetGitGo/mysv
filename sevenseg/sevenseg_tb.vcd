@@ -1,0 +1,70 @@
+$date
+	Fri Nov 27 21:39:22 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module sevenseg_tb $end
+$scope module dut $end
+$var wire 4 ! data [3:0] $end
+$var reg 7 " segments [6:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b1111110 "
+b0 !
+$end
+#16000
+b110000 "
+b1 !
+#26000
+b1101101 "
+b10 !
+#36000
+b1111001 "
+b11 !
+#46000
+b110011 "
+b100 !
+#56000
+b1011011 "
+b101 !
+#66000
+b1011111 "
+b110 !
+#76000
+b1110000 "
+b111 !
+#86000
+b1111111 "
+b1000 !
+#96000
+b1110011 "
+b1001 !
+#106000
+b1110111 "
+b1010 !
+#116000
+b11111 "
+b1011 !
+#126000
+b1001110 "
+b1100 !
+#136000
+b111101 "
+b1101 !
+#146000
+b1001111 "
+b1110 !
+#156000
+b1000111 "
+b1111 !
+#160000
