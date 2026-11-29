@@ -1,0 +1,94 @@
+{
+  "creator": "Yosys 0.71+128 (git sha1 8759daead, Release, GNU /usr/bin/x86_64-w64-mingw32-g++ 15.2.1)",
+  "modules": {
+    "shiftreg": {
+      "attributes": {
+        "dynports": "00000000000000000000000000000001",
+        "top": "00000000000000000000000000000001",
+        "src": "shiftreg.sv:9.1-27.10"
+      },
+      "parameter_default_values": {
+        "N": "00000000000000000000000000001000"
+      },
+      "ports": {
+        "clk": {
+          "direction": "input",
+          "bits": [ 2 ]
+        },
+        "s_in": {
+          "direction": "input",
+          "bits": [ 3 ]
+        },
+        "s_out": {
+          "direction": "output",
+          "bits": [ 4 ]
+        },
+        "q": {
+          "direction": "output",
+          "bits": [ 5, 6, 7, 8, 9, 10, 11, 4 ]
+        }
+      },
+      "cells": {
+        "$procdff$2": {
+          "hide_name": 1,
+          "type": "$dff",
+          "parameters": {
+            "CLK_POLARITY": "1",
+            "WIDTH": "00000000000000000000000000001000"
+          },
+          "attributes": {
+            "always_ff": "00000000000000000000000000000001",
+            "src": "shiftreg.sv:20.5-22.8"
+          },
+          "port_directions": {
+            "CLK": "input",
+            "D": "input",
+            "Q": "output"
+          },
+          "connections": {
+            "CLK": [ 2 ],
+            "D": [ 3, 5, 6, 7, 8, 9, 10, 11 ],
+            "Q": [ 5, 6, 7, 8, 9, 10, 11, 4 ]
+          }
+        }
+      },
+      "netnames": {
+        "clk": {
+          "hide_name": 0,
+          "bits": [ 2 ],
+          "attributes": {
+            "src": "shiftreg.sv:12.17-12.20"
+          }
+        },
+        "q": {
+          "hide_name": 0,
+          "bits": [ 5, 6, 7, 8, 9, 10, 11, 4 ],
+          "attributes": {
+            "src": "shiftreg.sv:15.26-15.27"
+          }
+        },
+        "s_in": {
+          "hide_name": 0,
+          "bits": [ 3 ],
+          "attributes": {
+            "src": "shiftreg.sv:13.17-13.21"
+          }
+        },
+        "s_out": {
+          "hide_name": 0,
+          "bits": [ 4 ],
+          "attributes": {
+            "src": "shiftreg.sv:14.18-14.23"
+          }
+        },
+        "shift_reg": {
+          "hide_name": 0,
+          "bits": [ 5, 6, 7, 8, 9, 10, 11, 4 ],
+          "attributes": {
+            "src": "shiftreg.sv:18.19-18.28"
+          }
+        }
+      }
+    }
+  }
+}
