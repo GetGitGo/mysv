@@ -1,0 +1,1 @@
+export PATH="$(printf '%s' "$PATH" | tr ':' '\n' | grep -v '/mingw64/bin' | paste -sd ':')"
