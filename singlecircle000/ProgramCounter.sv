@@ -3,11 +3,11 @@
 `timescale 1ns / 1ps
 
 module ProgramCounter (
-    input logic clk,
-    input logic [31:0] pc_in,
-    output logic [31:0] pc_out
+    input logic CLK,
+    input logic [31:0] PCNext,
+    output logic [31:0] PC
 );
 
-  always_ff @(posedge clk) pc_out <= pc_in;
+  always_ff @(posedge CLK) PC <= PCNext;
 
 endmodule

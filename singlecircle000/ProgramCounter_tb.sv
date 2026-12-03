@@ -8,24 +8,24 @@ module ProgramCounter_tb;
 
   logic [4:0] vectornum, errors;
   logic [63:0] testvectors[0:`NUM_TESTS-1];
-  logic clk;
-  logic [31:0] pc_in;
-  logic [31:0] pc_out;
-  logic [31:0] pc_out_expected;
+  logic CLK;
+  logic [31:0] PCNext;
+  logic [31:0] PC;
+  logic [31:0] PC_expected;
 
-  initial clk = 0;
-  always #5 clk = ~clk;
+  initial CLK = 0;
+  always #5 CLK = ~CLK;
 
   // 1. 实例化被测计数器模块 (DUT)
   ProgramCounter dut (
-      .clk(clk),
-      .pc_in(pc_in),
-      .pc_out(pc_out)
+      .CLK(CLK),
+      .PCNext(PCNext),
+      .PC(PC)
   );
 
   initial begin
-    clk = 0;
-    pc_in = 0;
+    CLK = 0;
+    PCNext = 0;
     vectornum = 0;
     errors = 0;
     $readmemh("ProgramCounter_tb_data.txt", testvectors);
@@ -34,16 +34,16 @@ module ProgramCounter_tb;
   end
 
   // apply test vectors on rising edge of clk
-  always @(posedge clk) begin
+  always @(posedge CLK) begin
     #1;
-    {pc_in, pc_out_expected} = testvectors[vectornum];
+    {PCNext, PC_expected} = testvectors[vectornum];
   end
 
   // check results on falling edge of clk
-  always @(negedge clk) begin
-    if (pc_out !== pc_out_expected) begin  // check result
-      $display("Error: inputs = %b", {pc_in});
-      $display(" outputs = %b (%b expected)", pc_out, pc_out_expected);
+  always @(negedge CLK) begin
+    if (PC !== PC_expected) begin  // check result
+      $display("Error: inputs = %b", {PCNext});
+      $display(" outputs = %b (%b expected)", PC, PC_expected);
       errors = errors + 1;
     end
     vectornum = vectornum + 1;

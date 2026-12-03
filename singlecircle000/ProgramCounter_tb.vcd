@@ -1,5 +1,5 @@
 $date
-	Tue Dec 01 14:02:49 2026
+	Thu Dec 03 16:09:36 2026
 $end
 $version
 	Icarus Verilog
@@ -9,9 +9,9 @@ $timescale
 $end
 $scope module ProgramCounter_tb $end
 $scope module dut $end
-$var wire 1 ! clk $end
-$var wire 32 " pc_in [31:0] $end
-$var reg 32 # pc_out [31:0] $end
+$var wire 1 ! CLK $end
+$var wire 32 " PCNext [31:0] $end
+$var reg 32 # PC [31:0] $end
 $upscope $end
 $upscope $end
 $enddefinitions $end

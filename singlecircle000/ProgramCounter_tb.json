@@ -1,0 +1,56 @@
+{
+  "extensionVersion": "1.6.0",
+  "fileName": "d:\\oss-cad-suite\\mysv\\singlecircle000\\ProgramCounter_tb.vcd",
+  "markerTime": 529,
+  "altMarkerTime": null,
+  "displayTimeUnit": "ps",
+  "selectedSignal": {
+    "name": "ProgramCounter_tb.dut.PC",
+    "msb": 31,
+    "lsb": 0
+  },
+  "zoomRatio": 0.007565923313893786,
+  "scrollLeft": 4626,
+  "defaultPixelTime": 100000,
+  "displayedSignals": [
+    {
+      "dataType": "netlist-variable",
+      "netlistId": 0,
+      "name": "ProgramCounter_tb.dut.CLK",
+      "numberFormat": "binary",
+      "colorIndex": 0,
+      "rowHeight": 1,
+      "verticalScale": 1,
+      "nameType": "fullPath",
+      "customName": "CLK",
+      "renderType": "binary",
+      "valueLinkEnable": false
+    },
+    {
+      "dataType": "netlist-variable",
+      "netlistId": 1,
+      "name": "ProgramCounter_tb.dut.PCNext",
+      "numberFormat": "hexadecimal",
+      "colorIndex": 0,
+      "rowHeight": 1,
+      "verticalScale": 1,
+      "nameType": "fullPath",
+      "customName": "PCNext",
+      "renderType": "multiBit",
+      "valueLinkEnable": false
+    },
+    {
+      "dataType": "netlist-variable",
+      "netlistId": 2,
+      "name": "ProgramCounter_tb.dut.PC",
+      "numberFormat": "hexadecimal",
+      "colorIndex": 0,
+      "rowHeight": 1,
+      "verticalScale": 1,
+      "nameType": "fullPath",
+      "customName": "PC",
+      "renderType": "multiBit",
+      "valueLinkEnable": false
+    }
+  ]
+}
