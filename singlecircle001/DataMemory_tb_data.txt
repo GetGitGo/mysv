@@ -1,4 +1,4 @@
-// {WE}_{A}_{WD}_{RD_expected}   1 / 32 / 32 / 32
+// {we}_{a}_{wd}_{rd_expected}   1 / 32 / 32 / 32
 0_00000000_00000000_A5000000 // 0 read word0 (preloaded)
 0_00000004_00000000_A5000001 // 1 read word1 (preloaded)
 1_00000008_DEADBEEF_A5000002 // 2 write word2, RD shows old value

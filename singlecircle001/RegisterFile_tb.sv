@@ -6,63 +6,63 @@ module RegisterFile_tb;
 
   `define NUM_TESTS 47
 
-  // {WE3, A1, A2, A3, WD3, RD1_expected, RD2_expected}
+  // {we3, a1, a2, a3, wd3, rd1_expected, rd2_expected}
   //  1    5   5   5   32   32            32
-  logic [5:0] vectornum, errors;
-  logic [111:0] testvectors[0:`NUM_TESTS-1];
-  logic CLK;
-  logic WE3;
-  logic [4:0] A1;
-  logic [4:0] A2;
-  logic [4:0] A3;
-  logic [31:0] RD1;
-  logic [31:0] RD2;
-  logic [31:0] WD3;
-  logic [31:0] RD1_expected;
-  logic [31:0] RD2_expected;
+  logic [5:0] vector_num, errors;
+  logic [111:0] test_vectors[0:`NUM_TESTS-1];
+  logic clk;
+  logic we3;
+  logic [4:0] a1;
+  logic [4:0] a2;
+  logic [4:0] a3;
+  logic [31:0] rd1;
+  logic [31:0] rd2;
+  logic [31:0] wd3;
+  logic [31:0] rd1_expected;
+  logic [31:0] rd2_expected;
 
-  initial CLK = 0;
-  always #5 CLK = ~CLK;
+  initial clk = 0;
+  always #5 clk = ~clk;
 
   RegisterFile dut (
-      .CLK(CLK),
-      .WE3(WE3),
-      .A1 (A1),
-      .A2 (A2),
-      .A3 (A3),
-      .RD1(RD1),
-      .RD2(RD2),
-      .WD3(WD3)
+      .CLK(clk),
+      .WE3(we3),
+      .A1 (a1),
+      .A2 (a2),
+      .A3 (a3),
+      .RD1(rd1),
+      .RD2(rd2),
+      .WD3(wd3)
   );
 
   initial begin
-    WE3 = 0;
-    A1 = 0;
-    A2 = 0;
-    A3 = 0;
-    WD3 = 0;
-    vectornum = 0;
+    we3 = 0;
+    a1 = 0;
+    a2 = 0;
+    a3 = 0;
+    wd3 = 0;
+    vector_num = 0;
     errors = 0;
-    $readmemh("RegisterFile_tb_data.txt", testvectors);
+    $readmemh("RegisterFile_tb_data.txt", test_vectors);
     $dumpfile("RegisterFile_tb.vcd");
     $dumpvars(0, dut);
   end
 
   // 上升沿过后施加激励。本拍的写要到下一拍上升沿才进入 regs。
-  always @(posedge CLK) begin
+  always @(posedge clk) begin
     #1;
-    {WE3, A1, A2, A3, WD3, RD1_expected, RD2_expected} = testvectors[vectornum];
+    {we3, a1, a2, a3, wd3, rd1_expected, rd2_expected} = test_vectors[vector_num];
   end
 
-  always @(negedge CLK) begin
-    if (RD1 !== RD1_expected || RD2 !== RD2_expected) begin
-      $display("Error: WE3=%b A1=%0d A2=%0d A3=%0d WD3=%h", WE3, A1, A2, A3, WD3);
-      $display("  RD1=%h (%h expected) RD2=%h (%h expected)", RD1, RD1_expected, RD2, RD2_expected);
+  always @(negedge clk) begin
+    if (rd1 !== rd1_expected || rd2 !== rd2_expected) begin
+      $display("Error: we3=%b a1=%0d a2=%0d a3=%0d wd3=%h", we3, a1, a2, a3, wd3);
+      $display("  rd1=%h (%h expected) rd2=%h (%h expected)", rd1, rd1_expected, rd2, rd2_expected);
       errors = errors + 1;
     end
-    vectornum = vectornum + 1;
-    if (vectornum === `NUM_TESTS) begin
-      $display("%d tests completed with %d errors", vectornum, errors);
+    vector_num = vector_num + 1;
+    if (vector_num === `NUM_TESTS) begin
+      $display("%d tests completed with %d errors", vector_num, errors);
       $finish;
     end
   end

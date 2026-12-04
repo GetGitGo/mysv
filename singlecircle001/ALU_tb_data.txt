@@ -1,11 +1,11 @@
-// {WE}_{A}_{WD}_{RD_expected}   1 / 32 / 32 / 32
-0_00000000_00000000_A5000000 // 0 read word0 (preloaded)
-0_00000004_00000000_A5000001 // 1 read word1 (preloaded)
-1_00000008_DEADBEEF_A5000002 // 2 write word2, RD shows old value
-0_00000008_00000000_DEADBEEF // 3 read word2, write committed
-0_0000000C_FFFFFFFF_A5000003 // 4 WE=0, no write
-0_0000000C_00000000_A5000003 // 5 read word3, unchanged
-1_00000010_CAFEBABE_A5000004 // 6 write word4, RD shows old value
-0_00000010_00000000_CAFEBABE // 7 read word4, write committed
-0_00000024_00000000_A5000009 // 8 read word9 (preloaded)
-0_00000028_00000000_00000000 // 9 read word10, not in file -> 0
+// {alu_control}_{a}_{b}_{alu_result_expected}   3 / 32 / 32 / 32
+0_00000001_00000002_00000003 // 0 add
+0_FFFFFFFF_00000001_00000000 // 1 add
+1_00000005_00000007_FFFFFFFE // 2 sub
+1_80000000_00000001_7FFFFFFF // 3 sub
+2_F0F0F0F0_FF00FF00_F000F000 // 4 and
+2_0000FFFF_12345678_00005678 // 5 and
+3_F0F0F0F0_0F0F0F0F_FFFFFFFF // 6 or
+3_00000000_A5A5A5A5_A5A5A5A5 // 7 or
+0_DEADBEEF_A5000000_83ADBEEF // 8 add
+1_00000000_00000001_FFFFFFFF // 9 sub
