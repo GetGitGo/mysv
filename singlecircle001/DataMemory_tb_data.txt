@@ -1,0 +1,11 @@
+// {WE}_{A}_{WD}_{RD_expected}   1 / 32 / 32 / 32
+0_00000000_00000000_A5000000 // 0 read word0 (preloaded)
+0_00000004_00000000_A5000001 // 1 read word1 (preloaded)
+1_00000008_DEADBEEF_A5000002 // 2 write word2, RD shows old value
+0_00000008_00000000_DEADBEEF // 3 read word2, write committed
+0_0000000C_FFFFFFFF_A5000003 // 4 WE=0, no write
+0_0000000C_00000000_A5000003 // 5 read word3, unchanged
+1_00000010_CAFEBABE_A5000004 // 6 write word4, RD shows old value
+0_00000010_00000000_CAFEBABE // 7 read word4, write committed
+0_00000024_00000000_A5000009 // 8 read word9 (preloaded)
+0_00000028_00000000_00000000 // 9 read word10, not in file -> 0

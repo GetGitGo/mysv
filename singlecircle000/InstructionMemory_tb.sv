@@ -16,7 +16,9 @@ module InstructionMemory_tb;
   initial CLK = 0;
   always #5 CLK = ~CLK;
 
-  InstructionMemory dut (
+  InstructionMemory #(
+      .DEPTH(1024)
+  ) dut (
       .CLK(CLK),
       .A  (A),
       .RD (RD)
