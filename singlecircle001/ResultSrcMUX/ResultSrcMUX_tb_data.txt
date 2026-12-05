@@ -1,0 +1,12 @@
+// {src_0}_{src_1}_{result_src}_{out_expected}   32 / 32 / 1 / 32
+// result_src=0 选 src_0，result_src=1 选 src_1
+00000000_00000000_0_00000000 // 0 both zero, select src_0
+00000000_00000000_1_00000000 // 1 both zero, select src_1
+0000000A_0000000B_0_0000000A // 2 select src_0
+0000000A_0000000B_1_0000000B // 3 select src_1
+FFFFFFFF_00000001_0_FFFFFFFF // 4 select src_0
+FFFFFFFF_00000001_1_00000001 // 5 select src_1
+12345678_9ABCDEF0_0_12345678 // 6 select src_0
+12345678_9ABCDEF0_1_9ABCDEF0 // 7 select src_1
+80000000_7FFFFFFF_0_80000000 // 8 select src_0
+80000000_7FFFFFFF_1_7FFFFFFF // 9 select src_1

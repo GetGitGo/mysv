@@ -10,6 +10,7 @@ fi
 while [[ $1 == */ ]]; do
   set -- "${1%/}"
 done
+cd "$(dirname "$0")/$1"
 
 slang "$1.sv" "${1}_tb.sv"
 iverilog -g2012 -o "$1.vvp" "$1.sv" "${1}_tb.sv"

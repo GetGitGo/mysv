@@ -20,7 +20,8 @@
 规则要点：
 
 - 端口名属于模块接口，不改；连接到端口的外部信号一律小写 snake_case。
-- 端口连接写 `.端口名(信号名)`，例：`.WE3(we3)`、`.PCNext(pc_next)`。
+- 教材里的信号名用作模块端口。集成到上层时，wire 用对应的小写 snake_case。不要把教材名留在 wire 上，再给端口另起名字。
+- 端口连接写 `.端口名(信号名)`，例：`.WE3(we3)`、`.PCNext(pc_next)`、`.ALUOp(alu_op)`。教材名本身已是小写时，端口和 wire 可以同名，如 `.func3(func3)`。
 - 期望值信号加 `_expected` 后缀：`rd_expected`、`alu_result_expected`。
 - `endmodule` 带标签：`endmodule : RegisterFile`，标签与模块名一致。
 
