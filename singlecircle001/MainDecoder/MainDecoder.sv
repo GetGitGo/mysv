@@ -29,10 +29,16 @@
 | I-type ALU | 0010011 |    1     |   00   |   1    |    0     |    00     |   0    |  10   |  0   |
 |    jal     | 1101111 |    1     |   11   |   x    |    0     |    10     |   0    |  xx   |  1   |
 
-R-type：add、sub、and、or 和slt
-I-type：addi、andi、ori、slti
-
-001123b3 //  6 slt x7, x2, x1
+|   输出    |     说明                                                                                        |
+|   :---:   |    :---:                                                                                        |
+| RegWrite  |  RegiterFile.WE3 指令是否写寄存器                                                               |
+|  ImmSrc   |  Extend.ImmExt 立即数扩展方式:  000, I-type; 001, S-type; 010, B-type; 011, J-type; 100, U-type |
+|  ALUSrc   |  ALUSrcMUX.ALUSrc 源操作数选择: 0, 寄存器; 1, 立即数                                            |
+| MemWrite  |  DataMemory.MemWrite 指令是否写内存                                                             |
+| ResultSrc |  ResultSrcMUX.ResultSrc 结果来源 00, ALU结果; 01, 内存读取结果经DataWidth转换后的输出; 10, PC+4 |
+|  Branch   |  BranchMUX.Branch 指令是否分支 0, 不分支; 1, 分支                                               |
+|   ALUOp   |  ALUDecoder.ALUOp ALU操作 000, 加; 001, 减; 010, 与; 011, 或; 100, 左移; 101, 小于置位          |
+|   Jump    |  JumpMUX.Jump 指令是否跳转 0, 不跳转; 1, 跳转                                                   |
 */
 
 `timescale 1ns / 1ps
@@ -40,7 +46,7 @@ I-type：addi、andi、ori、slti
 module MainDecoder (
     input logic [6:0] Op,
     output logic RegWrite,
-    output logic [1:0] ImmSrc,
+    output logic [2:0] ImmSrc,
     output logic ALUSrc,
     output logic MemWrite,
     output logic [1:0] ResultSrc,
@@ -51,9 +57,19 @@ module MainDecoder (
 
   always_comb begin
     case (Op)
+      7'b0110111: begin
+        RegWrite = 1;
+        ImmSrc = 3'b100;
+        ALUSrc = 0;
+        MemWrite = 0;
+        ResultSrc = 2'b11;
+        Branch = 0;
+        ALUOp = 2'b00;
+        Jump = 0;
+      end
       7'b0000011: begin
         RegWrite = 1;
-        ImmSrc = 2'b00;
+        ImmSrc = 3'b000;
         ALUSrc = 1;
         MemWrite = 0;
         ResultSrc = 2'b01;
@@ -63,7 +79,7 @@ module MainDecoder (
       end
       7'b0100011: begin
         RegWrite = 0;
-        ImmSrc = 2'b01;
+        ImmSrc = 3'b001;
         ALUSrc = 1;
         MemWrite = 1;
         ResultSrc = 0;
@@ -73,7 +89,7 @@ module MainDecoder (
       end
       7'b0110011: begin
         RegWrite = 1;
-        ImmSrc = 2'bxx;
+        ImmSrc = 3'bxxx;
         ALUSrc = 0;
         MemWrite = 0;
         ResultSrc = 0;
@@ -83,7 +99,7 @@ module MainDecoder (
       end
       7'b1100011: begin
         RegWrite = 0;
-        ImmSrc = 2'b10;
+        ImmSrc = 3'b010;
         ALUSrc = 0;
         MemWrite = 0;
         ResultSrc = 0;
@@ -93,7 +109,7 @@ module MainDecoder (
       end
       7'b0010011: begin
         RegWrite = 1;
-        ImmSrc = 2'b00;
+        ImmSrc = 3'b000;
         ALUSrc = 1;
         MemWrite = 0;
         ResultSrc = 0;
@@ -103,7 +119,7 @@ module MainDecoder (
       end
       7'b1101111: begin
         RegWrite = 1;
-        ImmSrc = 2'b11;
+        ImmSrc = 3'b011;
         ALUSrc = 0;
         MemWrite = 0;
         ResultSrc = 2'b10;
@@ -113,7 +129,7 @@ module MainDecoder (
       end
       default: begin
         RegWrite = 0;
-        ImmSrc = 2'bxx;
+        ImmSrc = 3'bxxx;
         ALUSrc = 0;
         MemWrite = 0;
         ResultSrc = 0;

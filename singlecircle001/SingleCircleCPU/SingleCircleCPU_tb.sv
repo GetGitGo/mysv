@@ -7,11 +7,11 @@
 
 module SingleCircleCPU_tb;
 
-  `define NUM_TESTS 24
-  `define IMEM_WORDS 26
+  `define NUM_TESTS 102
+  `define IMEM_WORDS 104
 
   logic clk;
-  logic [4:0] vector_num, errors;
+  logic [6:0] vector_num, errors;
   // {pc, check_reg, rd, rd_data, check_mem, mem_word, mem_data}
   //  32  4          8   32       4          12        32
   //     => 124 bits。check_reg、check_mem、rd、mem_word 只用低位

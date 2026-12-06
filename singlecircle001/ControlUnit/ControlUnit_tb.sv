@@ -21,33 +21,35 @@ module ControlUnit_tb;
   logic [2:0] func3;
   logic func7;
   logic pc_src;
-  logic result_src;
+  logic [1:0] result_src;
   logic mem_write;
   logic alu_src;
   logic [1:0] imm_src;
   logic reg_write;
-  logic [2:0] alu_control;
+  logic [3:0] alu_control;
+  logic [2:0] data_extend_width;
 
   logic pc_src_expected;
-  logic result_src_expected;
+  logic [1:0] result_src_expected;
   logic mem_write_expected;
   logic alu_src_expected;
   logic [1:0] imm_src_expected;
   logic reg_write_expected;
-  logic [2:0] alu_control_expected;
+  logic [3:0] alu_control_expected;
 
   ControlUnit dut (
-      .zero(zero),
+      .Zero(zero),
       .Op(op),
-      .func3(func3),
-      .func7(func7),
+      .funct3(func3),
+      .funct7_5(func7),
       .PCSrc(pc_src),
       .ResultSrc(result_src),
       .MemWrite(mem_write),
       .ALUSrc(alu_src),
       .ImmSrc(imm_src),
       .RegWrite(reg_write),
-      .ALUControl(alu_control)
+      .ALUControl(alu_control),
+      .data_extend_width(data_extend_width)
   );
 
   initial begin
@@ -62,12 +64,12 @@ module ControlUnit_tb;
       func3 = func3_pad[2:0];
       func7 = func7_pad[0];
       pc_src_expected = pc_src_pad[0];
-      result_src_expected = result_src_pad[0];
+      result_src_expected = result_src_pad[1:0];
       mem_write_expected = mem_write_pad[0];
       alu_src_expected = alu_src_pad[0];
       imm_src_expected = imm_src_pad[1:0];
       reg_write_expected = reg_write_pad[0];
-      alu_control_expected = alu_control_pad[2:0];
+      alu_control_expected = alu_control_pad;
       #1;
       if (pc_src !== pc_src_expected || result_src !== result_src_expected ||
           mem_write !== mem_write_expected || alu_src !== alu_src_expected ||

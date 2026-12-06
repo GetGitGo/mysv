@@ -10,15 +10,16 @@
 module ControlUnit (
     input logic Zero,
     input logic [6:0] Op,
-    input logic [2:0] func3,
-    input logic func7_5,
+    input logic [2:0] funct3,
+    input logic funct7_5,
     output logic PCSrc,
     output logic [1:0] ResultSrc,
     output logic MemWrite,
     output logic ALUSrc,
-    output logic [1:0] ImmSrc,
+    output logic [2:0] ImmSrc,
     output logic RegWrite,
-    output logic [2:0] ALUControl
+    output logic [3:0] ALUControl,
+    output logic [2:0] data_extend_width
 );
 
   logic [1:0] alu_op;
@@ -39,11 +40,13 @@ module ControlUnit (
 
   ALUDecoder aluDecoder (
       .ALUOp(alu_op),
-      .func3(func3),
-      .func7_5(func7_5),
+      .func3(funct3),
+      .func7_5(funct7_5),
       .op5(Op[5]),
       .ALUControl(ALUControl)
   );
 
   assign PCSrc = (branch & Zero) | jump;
+  assign data_extend_width = funct3;
+
 endmodule : ControlUnit

@@ -4,12 +4,12 @@
 
 module ALUDecoder_tb;
 
-  `define NUM_TESTS 13
+  `define NUM_TESTS 17
 
   logic [4:0] vector_num, errors;
   // {alu_op, func3, op5, func7, alu_control_expected}
   //  4        4      4    4      4                      => 20 bits
-  // 各字段只用低位：alu_op 2 位，func3 3 位，op5、func7 各 1 位，结果 3 位
+  // 各字段只用低位：alu_op 2 位，func3 3 位，op5、func7 各 1 位，结果 4 位
   logic [19:0] test_vectors[0:`NUM_TESTS-1];
   logic [3:0] alu_op_pad;
   logic [3:0] func3_pad;
@@ -20,13 +20,13 @@ module ALUDecoder_tb;
   logic [2:0] func3;
   logic op5;
   logic func7;
-  logic [2:0] alu_control;
-  logic [2:0] alu_control_expected;
+  logic [3:0] alu_control;
+  logic [3:0] alu_control_expected;
 
   ALUDecoder dut (
       .ALUOp(alu_op),
       .func3(func3),
-      .func7(func7),
+      .func7_5(func7),
       .op5(op5),
       .ALUControl(alu_control)
   );
@@ -41,7 +41,7 @@ module ALUDecoder_tb;
       func3 = func3_pad[2:0];
       op5 = op5_pad[0];
       func7 = func7_pad[0];
-      alu_control_expected = alu_control_pad[2:0];
+      alu_control_expected = alu_control_pad;
       #1;
       if (alu_control !== alu_control_expected) begin
         $display("Error: alu_op=%b, func3=%b, op5=%b, func7=%b, alu_control=%b (%b expected)",

@@ -58,13 +58,13 @@ module SingleCircleCPU (
   logic [31:0] pc_target;
   logic [31:0] instruction;
   logic [31:0] imm_ext;
-  logic [1:0] imm_src;
+  logic [2:0] imm_src;
   logic reg_write;
   logic alu_src;
   logic mem_write;
   logic [1:0] result_src;
   logic pc_src;
-  logic [2:0] alu_control;
+  logic [3:0] alu_control;
   logic [31:0] alu_result;
   logic [31:0] alu_src_mux_out;
   logic [31:0] result_src_mux_out;
@@ -72,6 +72,7 @@ module SingleCircleCPU (
   logic [31:0] reg_2;
   logic [31:0] read_data;
   logic zero;
+  logic [2:0] data_extend_width;
 
   PCSrcMUX pcSrcMUX (
       .src_0(pc_plus_4),
@@ -140,32 +141,35 @@ module SingleCircleCPU (
 
   DataMemory dataMemory (
       .CLK(CLK),
-      .WE (mem_write),
-      .A  (alu_result),
-      .WD (reg_2),
-      .RD (read_data)
+      .WE(mem_write),
+      .extend_width(data_extend_width),
+      .A(alu_result),
+      .WD(reg_2),
+      .RD(read_data)
   );
 
   ResultSrcMUX resultSrcMUX (
       .src_0(alu_result),
       .src_1(read_data),
       .src_2(pc_plus_4),
+      .src_3(imm_ext),
       .ResultSrc(result_src),
       .out(result_src_mux_out)
   );
 
   ControlUnit ControlUnit (
-      .Op(instruction[6:0]),
-      .func3(instruction[14:12]),
-      .func7_5(instruction[30]),
       .Zero(zero),
+      .Op(instruction[6:0]),
+      .funct3(instruction[14:12]),
+      .funct7_5(instruction[30]),
       .PCSrc(pc_src),
       .ResultSrc(result_src),
       .MemWrite(mem_write),
       .ALUSrc(alu_src),
       .ImmSrc(imm_src),
       .RegWrite(reg_write),
-      .ALUControl(alu_control)
+      .ALUControl(alu_control),
+      .data_extend_width(data_extend_width)
   );
 
 endmodule : SingleCircleCPU

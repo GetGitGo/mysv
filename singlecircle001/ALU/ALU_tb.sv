@@ -4,14 +4,14 @@
 
 module ALU_tb;
 
-  `define NUM_TESTS 18
+  `define NUM_TESTS 24
 
   logic [4:0] vector_num, errors;
   // {alu_control, a, b, alu_result_expected, flags_expected}
-  //  3            32 32 32                   4                 => 103 bits
+  //  4            32 32 32                   4                 => 104 bits
   // flags_expected = {carry, overflow, zero, negative}
-  logic [102:0] test_vectors[0:`NUM_TESTS-1];
-  logic [2:0] alu_control;
+  logic [103:0] test_vectors[0:`NUM_TESTS-1];
+  logic [3:0] alu_control;
   logic [31:0] a;
   logic [31:0] b;
   logic [31:0] alu_result;
