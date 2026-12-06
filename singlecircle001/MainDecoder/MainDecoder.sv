@@ -49,7 +49,7 @@ module MainDecoder (
     output logic [2:0] ImmSrc,
     output logic ALUSrc,
     output logic MemWrite,
-    output logic [1:0] ResultSrc,
+    output logic [2:0] ResultSrc,
     output logic Branch,
     output logic [1:0] ALUOp,
     output logic Jump
@@ -57,12 +57,22 @@ module MainDecoder (
 
   always_comb begin
     case (Op)
+      7'b0010111: begin
+        RegWrite = 1;
+        ImmSrc = 3'b100;
+        ALUSrc = 0;
+        MemWrite = 0;
+        ResultSrc = 3'b100;
+        Branch = 0;
+        ALUOp = 2'b00;
+        Jump = 0;
+      end
       7'b0110111: begin
         RegWrite = 1;
         ImmSrc = 3'b100;
         ALUSrc = 0;
         MemWrite = 0;
-        ResultSrc = 2'b11;
+        ResultSrc = 3'b011;
         Branch = 0;
         ALUOp = 2'b00;
         Jump = 0;
@@ -72,7 +82,7 @@ module MainDecoder (
         ImmSrc = 3'b000;
         ALUSrc = 1;
         MemWrite = 0;
-        ResultSrc = 2'b01;
+        ResultSrc = 3'b001;
         Branch = 0;
         ALUOp = 2'b00;
         Jump = 0;
@@ -82,7 +92,7 @@ module MainDecoder (
         ImmSrc = 3'b001;
         ALUSrc = 1;
         MemWrite = 1;
-        ResultSrc = 0;
+        ResultSrc = 3'b000;
         Branch = 0;
         ALUOp = 2'b00;
         Jump = 0;
@@ -92,7 +102,7 @@ module MainDecoder (
         ImmSrc = 3'bxxx;
         ALUSrc = 0;
         MemWrite = 0;
-        ResultSrc = 0;
+        ResultSrc = 3'b000;
         Branch = 0;
         ALUOp = 2'b10;
         Jump = 0;
@@ -102,7 +112,7 @@ module MainDecoder (
         ImmSrc = 3'b010;
         ALUSrc = 0;
         MemWrite = 0;
-        ResultSrc = 0;
+        ResultSrc = 3'b000;
         Branch = 1;
         ALUOp = 2'b01;
         Jump = 0;
@@ -112,7 +122,7 @@ module MainDecoder (
         ImmSrc = 3'b000;
         ALUSrc = 1;
         MemWrite = 0;
-        ResultSrc = 0;
+        ResultSrc = 3'b000;
         Branch = 0;
         ALUOp = 2'b10;
         Jump = 0;
@@ -122,7 +132,7 @@ module MainDecoder (
         ImmSrc = 3'b011;
         ALUSrc = 0;
         MemWrite = 0;
-        ResultSrc = 2'b10;
+        ResultSrc = 3'b010;
         Branch = 0;
         ALUOp = 2'bxx;
         Jump = 1;
@@ -132,7 +142,7 @@ module MainDecoder (
         ImmSrc = 3'bxxx;
         ALUSrc = 0;
         MemWrite = 0;
-        ResultSrc = 0;
+        ResultSrc = 3'bxxx;
         Branch = 0;
         ALUOp = 2'bxx;
         Jump = 0;

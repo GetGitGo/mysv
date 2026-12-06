@@ -39,7 +39,7 @@
 | Yes  | 0010011 (19)  |  101   | 0100000① |  I   | srai rd, rs1, uimm   | shift right arithmetic imm.   | rd = rs1 >>> uimm                |
 | Yes  | 0010011 (19)  |  110   |    –     |  I   | ori rd, rs1, imm     | or immediate                  | rd = rs1 \| SignExt(imm)         |
 | Yes  | 0010011 (19)  |  111   |    –     |  I   | andi rd, rs1, imm    | and immediate                 | rd = rs1 & SignExt(imm)          |
-|      | 0010111 (23)  |   –    |    –     |  U   | auipc rd, upimm      | add upper immediate to PC     | rd = {upimm,12'b0} + PC          |
+| Yes  | 0010111 (23)  |   –    |    –     |  U   | auipc rd, upimm      | add upper immediate to PC     | rd = {upimm,12'b0} + PC          |
 | Yes  | 0100011 (35)  |  000   |    –     |  S   | sb rs2, imm(rs1)     | store byte                    | [Address]₇:₀ = rs2₇:₀            |
 | Yes  | 0100011 (35)  |  001   |    –     |  S   | sh rs2, imm(rs1)     | store half                    | [Address]₁₅:₀ = rs2₁₅:₀          |
 | Yes  | 0100011 (35)  |  010   |    –     |  S   | SW rs2, imm(rs1)     | store word                    | [Address]₃₁:₀ = rs2              |
@@ -53,7 +53,7 @@
 | Yes  | 0110011 (51)  |  101   | 0100000  |  R   | sra rd, rs1, rs2     | shift right arithmetic        | rd = rs1 >>> rs2₄:₀              |
 | Yes  | 0110011 (51)  |  110   | 0000000  |  R   | or rd, rs1, rs2      | or                            | rd = rs1 \| rs2                  |
 | Yes  | 0110011 (51)  |  111   | 0000000  |  R   | and rd, rs1, rs2     | and                           | rd = rs1 & rs2                   |
-|      | 0110111 (55)  |   –    |    –     |  U   | lui rd, upimm        | load upper immediate          | rd = {upimm,12'b0}               |
+| Yes  | 0110111 (55)  |   –    |    –     |  U   | lui rd, upimm        | load upper immediate          | rd = {upimm,12'b0}               |
 | Yes  | 1100011 (99)  |  000   |    –     |  B   | beq rs1, rs2, label  | branch if =                   | if (rs1 == rs2) PC = BTA         |
 |      | 1100011 (99)  |  001   |    –     |  B   | bne rs1, rs2, label  | branch if ≠                   | if (rs1 ≠ rs2) PC = BTA          |
 |      | 1100011 (99)  |  100   |    –     |  B   | blt rs1, rs2, label  | branch if <                   | if (rs1 < rs2) PC = BTA          |

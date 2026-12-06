@@ -13,7 +13,7 @@ module ControlUnit (
     input logic [2:0] funct3,
     input logic funct7_5,
     output logic PCSrc,
-    output logic [1:0] ResultSrc,
+    output logic [2:0] ResultSrc,
     output logic MemWrite,
     output logic ALUSrc,
     output logic [2:0] ImmSrc,

@@ -62,7 +62,7 @@ module SingleCircleCPU (
   logic reg_write;
   logic alu_src;
   logic mem_write;
-  logic [1:0] result_src;
+  logic [2:0] result_src;
   logic pc_src;
   logic [3:0] alu_control;
   logic [31:0] alu_result;
@@ -153,6 +153,7 @@ module SingleCircleCPU (
       .src_1(read_data),
       .src_2(pc_plus_4),
       .src_3(imm_ext),
+      .src_4(pc_target),
       .ResultSrc(result_src),
       .out(result_src_mux_out)
   );

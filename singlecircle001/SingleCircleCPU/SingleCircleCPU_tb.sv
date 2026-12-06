@@ -7,8 +7,8 @@
 
 module SingleCircleCPU_tb;
 
-  `define NUM_TESTS 102
-  `define IMEM_WORDS 104
+  `define NUM_TESTS 107
+  `define IMEM_WORDS 109
 
   logic clk;
   logic [6:0] vector_num, errors;

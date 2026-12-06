@@ -103,3 +103,8 @@ abcdec37 // 100 lui x24, 0xABCDE
 80000cb7 // 101 lui x25, 0x80000
 00000d37 // 102 lui x26, 0x0
 fffffdb7 // 103 lui x27, 0xFFFFF
+00001e17 // 104 auipc x28, 0x1
+abcdee97 // 105 auipc x29, 0xABCDE
+80000f17 // 106 auipc x30, 0x80000
+00000f97 // 107 auipc x31, 0x0
+fffffb97 // 108 auipc x23, 0xFFFFF
