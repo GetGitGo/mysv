@@ -1,0 +1,14 @@
+// {zero}_{op}_{func3}_{func7}_{pc_src}_{result_src}_{mem_write}_{alu_src}_{imm_src}_{reg_write}_{alu_control}
+//  1 / 7 / 3 / 1 / 1 / 2 / 1 / 1 / 2 / 1 / 4
+0_03_0_0_0_1_0_1_0_1_0 // 0 lw, zero=0
+1_03_7_1_0_1_0_1_0_1_0 // 1 lw, zero=1, func3/func7 忽略, PCSrc 仍为 0
+0_23_2_0_0_0_1_1_1_0_0 // 2 sw, ResultSrc 表中为 x，实现固定为 0
+1_33_0_0_0_0_0_0_X_1_0 // 3 add, ImmSrc = x, zero 忽略
+0_33_0_1_0_0_0_0_X_1_1 // 4 sub, {Op[5],func7}=11
+0_33_2_1_0_0_0_0_X_1_5 // 5 slt
+0_33_6_0_0_0_0_0_X_1_3 // 6 or
+0_33_7_1_0_0_0_0_X_1_2 // 7 and
+0_63_0_0_0_0_0_0_2_0_1 // 8 beq 不跳, ResultSrc 表中为 x，实现固定为 0
+1_63_5_1_1_0_0_0_2_0_1 // 9 beq 跳转, func3/func7 忽略
+0_33_1_0_0_0_0_0_X_1_4 // 10 sll, funct3=001
+0_00_0_0_0_0_0_0_X_0_X // 11 default, ImmSrc 与 ALUControl = x
