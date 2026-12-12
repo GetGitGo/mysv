@@ -4,38 +4,45 @@
 
 `timescale 1ns / 1ps
 
-`include "../MainDecoder/MainDecoder.sv"
+`include "../MainFSM/MainFSM.sv"
 `include "../ALUDecoder/ALUDecoder.sv"
+`include "../InstrDecoder/InstrDecoder.sv"
 
 module ControlUnit (
+    input logic CLK,
+    input logic RESET,
     input logic Zero,
     input logic [6:0] Op,
     input logic [2:0] funct3,
     input logic funct7_5,
-    output logic PCSrc,
-    output logic [2:0] ResultSrc,
-    output logic MemWrite,
-    output logic ALUSrc,
-    output logic [2:0] ImmSrc,
+    output logic PCWrite,
     output logic RegWrite,
+    output logic MemWrite,
+    output logic IRWrite,
+    output logic [2:0] ResultSrc,
+    output logic [1:0] ALUSrcB,
+    output logic [1:0] ALUSrcA,
+    output logic AdrSrc,
     output logic [3:0] ALUControl,
-    output logic [2:0] data_extend_width
+    output logic [2:0] ImmSrc
 );
 
-  logic [1:0] alu_op;
-  logic branch;
-  logic jump;
+  logic Branch, PCUpdate;
 
-  MainDecoder mainDecoder (
+  MainFSM mainFSM (
+      .CLK(CLK),
+      .RESET(RESET),
       .Op(Op),
+      .Branch(Branch),
+      .PCUpdate(PCUpdate),
       .RegWrite(RegWrite),
-      .ImmSrc(ImmSrc),
-      .ALUSrc(ALUSrc),
       .MemWrite(MemWrite),
+      .IRWrite(IRWrite),
       .ResultSrc(ResultSrc),
-      .Branch(branch),
-      .ALUOp(alu_op),
-      .Jump(jump)
+      .ALUSrcB(ALUSrcB),
+      .ALUSrcA(ALUSrcA),
+      .AdrSrc(AdrSrc),
+      .ALUOp(ALUOp)
   );
 
   ALUDecoder aluDecoder (
@@ -46,7 +53,10 @@ module ControlUnit (
       .ALUControl(ALUControl)
   );
 
-  assign PCSrc = (branch & Zero) | jump;
-  assign data_extend_width = funct3;
+  InstrDecoder instrDecoder (
+      .Op(Op),
+      .ImmSrc(ImmSrc)
+  );
 
+  assign PCWrite = (Zero & Branch) | PCUpdate;
 endmodule : ControlUnit
