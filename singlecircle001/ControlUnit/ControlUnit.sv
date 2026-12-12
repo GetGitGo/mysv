@@ -8,11 +8,14 @@
 `include "../ALUDecoder/ALUDecoder.sv"
 
 module ControlUnit (
+    input logic Carry,
+    input logic Overflow,
     input logic Zero,
+    input logic Negative,
     input logic [6:0] Op,
     input logic [2:0] funct3,
     input logic funct7_5,
-    output logic PCSrc,
+    output logic [1:0] PCSrc,
     output logic [2:0] ResultSrc,
     output logic MemWrite,
     output logic ALUSrc,
@@ -46,7 +49,24 @@ module ControlUnit (
       .ALUControl(ALUControl)
   );
 
-  assign PCSrc = (branch & Zero) | jump;
+  always_comb begin
+    case (funct3)
+      3'b000:  // beq
+      PCSrc = (Op == 7'b1100111) ? 2'b10 : {1'b0, (branch & Zero) | jump};
+      3'b001:  // bne
+      PCSrc = {1'b0, (branch & ~Zero) | jump};
+      3'b100:  // blt
+      PCSrc = {1'b0, (branch & (Negative ^ Overflow)) | jump};
+      3'b101:  // bge
+      PCSrc = {1'b0, (branch & ~(Negative ^ Overflow)) | jump};
+      3'b110:  // bltu
+      PCSrc = {1'b0, (branch & Carry) | jump};
+      3'b111:  // bgeu
+      PCSrc = {1'b0, (branch & ~Carry) | jump};
+      default: PCSrc = jump;
+    endcase
+  end
+
   assign data_extend_width = funct3;
 
 endmodule : ControlUnit

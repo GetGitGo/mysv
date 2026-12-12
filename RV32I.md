@@ -55,11 +55,11 @@
 | Yes  | 0110011 (51)  |  111   | 0000000  |  R   | and rd, rs1, rs2     | and                           | rd = rs1 & rs2                   |
 | Yes  | 0110111 (55)  |   –    |    –     |  U   | lui rd, upimm        | load upper immediate          | rd = {upimm,12'b0}               |
 | Yes  | 1100011 (99)  |  000   |    –     |  B   | beq rs1, rs2, label  | branch if =                   | if (rs1 == rs2) PC = BTA         |
-|      | 1100011 (99)  |  001   |    –     |  B   | bne rs1, rs2, label  | branch if ≠                   | if (rs1 ≠ rs2) PC = BTA          |
-|      | 1100011 (99)  |  100   |    –     |  B   | blt rs1, rs2, label  | branch if <                   | if (rs1 < rs2) PC = BTA          |
-|      | 1100011 (99)  |  101   |    –     |  B   | bge rs1, rs2, label  | branch if ≥                   | if (rs1 ≥ rs2) PC = BTA          |
-|      | 1100011 (99)  |  110   |    –     |  B   | bltu rs1, rs2, label | branch if< unsigned           | if (rs1 < rs2) PC = BTA          |
-|      | 1100011 (99)  |  111   |    –     |  B   | bgeu rs1, rs2, label | branch if ≥ unsigned          | if (rs1 ≥ rs2) PC = BTA          |
+| Yes  | 1100011 (99)  |  001   |    –     |  B   | bne rs1, rs2, label  | branch if ≠                   | if (rs1 ≠ rs2) PC = BTA          |
+| Yes  | 1100011 (99)  |  100   |    –     |  B   | blt rs1, rs2, label  | branch if <                   | if (rs1 < rs2) PC = BTA          |
+| Yes  | 1100011 (99)  |  101   |    –     |  B   | bge rs1, rs2, label  | branch if ≥                   | if (rs1 ≥ rs2) PC = BTA          |
+| Yes  | 1100011 (99)  |  110   |    –     |  B   | bltu rs1, rs2, label | branch if < unsigned          | if (rs1 < rs2) PC = BTA          |
+| Yes  | 1100011 (99)  |  111   |    –     |  B   | bgeu rs1, rs2, label | branch if ≥ unsigned          | if (rs1 ≥ rs2) PC = BTA          |
 |      | 1100111 (103) |  000   |    –     |  I   | jalr rd, rs1, imm    | jump and link register        | PC = rs1+SignExt(imm), rd = PC+4 |
 | Yes  | 1101111 (111) |   –    |    –     |  J   | jal rd, label        | jump and link                 | PC =⊕JTA, rd = PC+4              |
 

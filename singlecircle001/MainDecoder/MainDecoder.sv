@@ -117,6 +117,16 @@ module MainDecoder (
         ALUOp = 2'b01;
         Jump = 0;
       end
+      7'b1100111: begin
+        RegWrite = 1;
+        ImmSrc = 3'b000;
+        ALUSrc = 1;
+        MemWrite = 0;
+        ResultSrc = 3'b010;
+        Branch = 0;
+        ALUOp = 2'b00;
+        Jump = 1;
+      end
       7'b0010011: begin
         RegWrite = 1;
         ImmSrc = 3'b000;

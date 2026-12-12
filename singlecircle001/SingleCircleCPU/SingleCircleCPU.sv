@@ -63,7 +63,7 @@ module SingleCircleCPU (
   logic alu_src;
   logic mem_write;
   logic [2:0] result_src;
-  logic pc_src;
+  logic [1:0] pc_src;
   logic [3:0] alu_control;
   logic [31:0] alu_result;
   logic [31:0] alu_src_mux_out;
@@ -72,11 +72,15 @@ module SingleCircleCPU (
   logic [31:0] reg_2;
   logic [31:0] read_data;
   logic zero;
+  logic carry;
+  logic overflow;
+  logic negative;
   logic [2:0] data_extend_width;
 
   PCSrcMUX pcSrcMUX (
       .src_0(pc_plus_4),
       .src_1(pc_target),
+      .src_2(alu_result),
       .PCSrc(pc_src),
       .out  (pc_next)
   );
@@ -132,10 +136,10 @@ module SingleCircleCPU (
       .ALUControl(alu_control),
       .A(reg_1),
       .B(alu_src_mux_out),
-      .Carry(),
-      .Overflow(),
+      .Carry(carry),
+      .Overflow(overflow),
       .Zero(zero),
-      .Negative(),
+      .Negative(negative),
       .ALUResult(alu_result)
   );
 
@@ -159,7 +163,10 @@ module SingleCircleCPU (
   );
 
   ControlUnit ControlUnit (
+      .Carry(carry),
+      .Overflow(overflow),
       .Zero(zero),
+      .Negative(negative),
       .Op(instruction[6:0]),
       .funct3(instruction[14:12]),
       .funct7_5(instruction[30]),
