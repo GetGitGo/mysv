@@ -19,7 +19,7 @@ module ResultSrcMUX (
       3'b010:  out = src_2;
       3'b011:  out = src_3;
       3'b100:  out = src_4;
-      default: out = 32'bxxx;
+      default: out = 32'b0;
     endcase
   end
 endmodule : ResultSrcMUX

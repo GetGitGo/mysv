@@ -2,10 +2,11 @@
 
 `timescale 1ns / 1ps
 
-module DataMemory #(
-    parameter DEPTH = 1024
+module Memory #(
+    parameter int DEPTH = 1024 * (4 + 8)  // 4k - instruction memory, 8k - data memory
 ) (
     input logic CLK,
+    input logic RESET,
     input logic WE,
     input logic [2:0] extend_width,
     input logic [31:0] A,
@@ -13,7 +14,7 @@ module DataMemory #(
     output logic [31:0] RD
 );
 
-  localparam AW = $clog2(DEPTH);
+  localparam int AW = $clog2(DEPTH);
 
   logic [3:0][7:0] byte_data;
   logic [1:0][15:0] halfword_data;
@@ -23,7 +24,7 @@ module DataMemory #(
   logic [3:0][7:0] word_bytes;
   logic [1:0][15:0] word_halfwords;
 
-  logic [31:0] mem[0:DEPTH-1] = '{default: '0};
+  logic [31:0] mem[DEPTH];
   logic [31:0] read_data;
 
   assign read_data = (A[AW+1:2] < DEPTH) ? mem[A[AW+1:2]] : '0;
@@ -58,4 +59,4 @@ module DataMemory #(
       endcase
     end
   end
-endmodule : DataMemory
+endmodule : Memory

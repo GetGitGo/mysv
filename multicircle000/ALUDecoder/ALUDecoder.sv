@@ -1,8 +1,8 @@
 /*
 **表 7.3　ALU 译码器真值表**
 
-| ALUOp | funct3 | {op₅, funct7₅} |       ALUControl        |  指令  |
-| :---: | :---:  |     :---:      |          :---:          | :---:  |
+| ALUOp | funct3 | {op₅, funct7₅} |       ALUControl         |  指令  |
+| :---: | :---:  |     :---:      |          :---:           | :---:  |
 |  00   |   x    |       x        |        0000（加）        | lw、sw |
 |  01   |   x    |       x        |        0001（减）        |  beq   |
 |  10   |  000   |   00, 01, 10   |        0000（加）        |  add   |
@@ -31,8 +31,8 @@ module ALUDecoder (
 
   always_comb begin
     case (ALUOp)
-      2'b00: ALUControl = `ALU_ADD;
-      2'b01: ALUControl = `ALU_SUB;
+      2'b00:   ALUControl = `ALU_ADD;
+      2'b01:   ALUControl = `ALU_SUB;
       2'b10: begin
         case (func3)
           3'b000: begin

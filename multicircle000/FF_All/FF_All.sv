@@ -4,8 +4,8 @@
 `timescale 1ns / 1ps
 
 module FF_All (
-    input logic clk,
-    input logic reset,
+    input logic CLK,
+    input logic RESET,
     input logic IRWrite,
     input logic [31:0] PC,
     input logic [31:0] ReadData,
@@ -20,8 +20,8 @@ module FF_All (
     output logic [31:0] ALUOut
 );
 
-  always_ff @(posedge clk or posedge reset) begin
-    if (reset) begin
+  always_ff @(posedge CLK or posedge RESET) begin
+    if (RESET) begin
       OldPC  <= 32'b0;
       Instr  <= 32'b0;
       Data   <= 32'b0;
@@ -38,5 +38,5 @@ module FF_All (
       B      <= RD2;
       ALUOut <= ALUResult;
     end
-  end : FF_All
+  end
 endmodule : FF_All

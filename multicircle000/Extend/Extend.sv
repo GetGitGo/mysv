@@ -20,6 +20,8 @@
 
 `timescale 1ns / 1ps
 
+`include "../Extend/ExtendDefs.svh"
+
 module Extend (
     input  logic [ 2:0] ImmSrc,
     input  logic [24:0] Imm,
@@ -28,11 +30,12 @@ module Extend (
 
   always_comb begin
     case (ImmSrc)
-      3'b000: ImmExt = {{20{Imm[24]}}, Imm[24:13]};
-      3'b001: ImmExt = {{20{Imm[24]}}, Imm[24:18], Imm[4:0]};
-      3'b010: ImmExt = {{20{Imm[24]}}, Imm[0], Imm[23:18], Imm[4:1], 1'b0};
-      3'b011: ImmExt = {{12{Imm[24]}}, Imm[12:5], Imm[13], Imm[23:14], 1'b0};
-      3'b100: ImmExt = {Imm[24:5], 12'b0};
+      `IMM_SRC_I: ImmExt = {{20{Imm[24]}}, Imm[24:13]};
+      `IMM_SRC_S: ImmExt = {{20{Imm[24]}}, Imm[24:18], Imm[4:0]};
+      `IMM_SRC_B: ImmExt = {{20{Imm[24]}}, Imm[0], Imm[23:18], Imm[4:1], 1'b0};
+      `IMM_SRC_J: ImmExt = {{12{Imm[24]}}, Imm[12:5], Imm[13], Imm[23:14], 1'b0};
+      `IMM_SRC_U: ImmExt = {Imm[24:5], 12'b0};
+      default: ImmExt = 32'b0;
     endcase
   end
 

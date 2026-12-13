@@ -2,7 +2,7 @@
 
 `timescale 1ns / 1ps
 
-module DataMemory_tb;
+module Memory_tb;
 
   `define NUM_TESTS 10
 
@@ -20,7 +20,7 @@ module DataMemory_tb;
   initial clk = 0;
   always #5 clk = ~clk;
 
-  DataMemory #(
+  Memory #(
       .DEPTH(1024)
   ) dut (
       .CLK(clk),
@@ -37,9 +37,9 @@ module DataMemory_tb;
     wd = 0;
     vector_num = 0;
     errors = 0;
-    $readmemh("DataMemory_mem.txt", dut.mem, 0, 9);
-    $readmemh("DataMemory_tb_data.txt", test_vectors);
-    $dumpfile("DataMemory_tb.vcd");
+    $readmemh("Memory_mem.txt", dut.mem, 0, 9);
+    $readmemh("Memory_tb_data.txt", test_vectors);
+    $dumpfile("Memory_tb.vcd");
     $dumpvars(0, dut);
   end
 

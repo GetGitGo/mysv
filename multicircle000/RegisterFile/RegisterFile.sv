@@ -20,6 +20,7 @@
 
 module RegisterFile (
     input logic CLK,
+    input logic RESET,
     input logic WE3,
     input logic [4:0] A1,
     input logic [4:0] A2,
@@ -29,13 +30,18 @@ module RegisterFile (
     input logic [31:0] WD3
 );
 
-  logic [31:0] regs[31:0] = '{default: '0};
+  logic [31:0] regs[32];
 
   assign RD1 = (A1 == 0) ? 0 : regs[A1];
   assign RD2 = (A2 == 0) ? 0 : regs[A2];
 
-  always_ff @(posedge CLK) begin
-    if (WE3 && A3 != 0) regs[A3] <= WD3;
+  integer i;
+  always_ff @(posedge CLK or posedge RESET) begin
+    if (RESET) begin
+      for (i = 0; i < 32; i = i + 1) regs[i] <= 32'b0;
+    end else begin
+      if (WE3 && A3 != 0) regs[A3] <= WD3;
+    end
   end
 
 endmodule : RegisterFile
