@@ -8,8 +8,8 @@
 
 module MultiCircleCPU_tb;
 
-  `define NUM_TESTS 43
-  `define IMEM_WORDS 50
+  `define NUM_TESTS 51
+  `define IMEM_WORDS 60
   `define DMEM_BASE_WORD (1024 * 4)
 
   logic clk;
@@ -33,6 +33,8 @@ module MultiCircleCPU_tb;
       .RESET(reset)
   );
 
+  string vcd_file;
+
   initial clk = 0;
   always #5 clk = ~clk;
 
@@ -50,6 +52,9 @@ module MultiCircleCPU_tb;
     reset = 1;
     errors = 0;
     vector_num = 0;
+    if (!$value$plusargs("VCD=%s", vcd_file)) vcd_file = "MultiCircleCPU.vcd";
+    $dumpfile(vcd_file);
+    $dumpvars(0, dut);
 
     $readmemh("MultiCircleCPU_imem.txt", dut.memory.mem, 0, `IMEM_WORDS - 1);
     $readmemh("MultiCircleCPU_tb_data.txt", test_vectors);

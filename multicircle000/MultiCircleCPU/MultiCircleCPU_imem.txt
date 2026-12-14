@@ -49,3 +49,13 @@ fff8a993 // 15 slti x19, x17, -1
 00000d17 // 47 auipc x26, 0
 00001d97 // 48 auipc x27, 0x1
 abcdee17 // 49 auipc x28, 0xABCDE
+00000e97 // 50 auipc x29, 0
+010e8e93 // 51 addi x29, x29, 16
+000e8f67 // 52 jalr x30, x29, 0
+06300e13 // 53 addi x28, x0, 99
+00700e13 // 54 addi x28, x0, 7
+00000e97 // 55 auipc x29, 0
+00ce8e93 // 56 addi x29, x29, 12
+004e8e67 // 57 jalr x28, x29, 4
+06300d93 // 58 addi x27, x0, 99
+00900d93 // 59 addi x27, x0, 9

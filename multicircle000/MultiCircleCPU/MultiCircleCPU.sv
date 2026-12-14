@@ -26,7 +26,8 @@
 |    位数    |        20 位        | 5 位 | 7 位 |
 
 当前支持的指令：
-lw, sw, add, sub, and, or, slt, beq, addi, andi, ori, slti, jal
+lw, sw, add, sub, and, or, slt, beq/bne/blt/bge/bltu/bgeu,
+addi, andi, ori, slti, lui, auipc, jal, jalr
 
 RISCV32I 指令集:
 

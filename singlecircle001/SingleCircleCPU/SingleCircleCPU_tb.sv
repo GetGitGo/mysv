@@ -30,10 +30,15 @@ module SingleCircleCPU_tb;
       .CLK(clk)
   );
 
+  string vcd_file;
+
   initial begin
     clk = 0;
     errors = 0;
     vector_num = 0;
+    if (!$value$plusargs("VCD=%s", vcd_file)) vcd_file = "SingleCircleCPU.vcd";
+    $dumpfile(vcd_file);
+    $dumpvars(0, dut);
     $readmemh("SingleCircleCPU_imem.txt", dut.instructionMemory.mem, 0, `IMEM_WORDS - 1);
     $readmemh("SingleCircleCPU_tb_data.txt", test_vectors);
     while (vector_num < `NUM_TESTS) begin

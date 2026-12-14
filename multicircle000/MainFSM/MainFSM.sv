@@ -40,6 +40,7 @@ module MainFSM (
       FsmState_1_Decode:
       case (op)
         OpLoad:   nextstate = FsmState_2_MemAdr;
+        OpJalr:   nextstate = FsmState_2_MemAdr;
         OpStore:  nextstate = FsmState_2_MemAdr;
         OpRType:  nextstate = FsmState_6_ExecuteR;
         OpIType:  nextstate = FsmState_8_ExecuteI;
@@ -51,6 +52,7 @@ module MainFSM (
       endcase
       FsmState_2_MemAdr:
       if (op == OpLoad) nextstate = FsmState_3_MemRead;
+      else if (op == OpJalr) nextstate = FsmState_9_JAL;
       else nextstate = FsmState_5_MemWrite;
       FsmState_3_MemRead: nextstate = FsmState_4_MemWB;
       FsmState_4_MemWB: nextstate = FsmState_0_Fetch;
